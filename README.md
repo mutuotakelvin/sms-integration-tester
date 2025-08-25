@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+How the SMS API Integration Works
 
-## Getting Started
+This document provides a simple, step-by-step explanation of how our application sends SMS messages using the HostPinnacle API.
 
-First, run the development server:
+Think of our system as a smart and secure assistant. You give our assistant a simple instruction, and it handles all the complicated technical steps to make sure your message is sent correctly and reliably.
+The Process in Four Simple Steps
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Here’s a breakdown of what happens every time you send an SMS through our platform:
+Step 1: You Fill Out the Form
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+It all starts with the user interface on our website. You provide the necessary details in a simple form:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+    Credentials: Your userid and password to authenticate with the SMS service.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+    Sender ID: The name or number you want the message to come from (e.g., "PinnacleTip").
 
-## Learn More
+    Mobile Numbers: The phone number(s) you want to send the message to. You can enter multiple numbers separated by commas.
 
-To learn more about Next.js, take a look at the following resources:
+    Message: The actual text message you want to send.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+When you click "Send SMS," all this information is securely sent to our server.
+Step 2: Our Server Acts as a Smart Middleman
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This is the most important part of the process. Instead of your browser talking directly to the SMS provider, it talks to our server. Our server acts as a secure and intelligent intermediary that does three critical things:
 
-## Deploy on Vercel
+    Security: It keeps your API password safe. Your credentials are never exposed in the web browser, protecting them from being compromised.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+    Data Formatting: It takes the simple information you provided and reformats it into the complex, specific JSON structure that the HostPinnacle API requires.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+    Number Correction: To improve delivery rates, our server automatically checks the phone numbers. If you enter a local Kenyan number like 0712..., it automatically converts it to the required international format (254712...) before sending it.
+
+Step 3: Sending the SMS to the Provider
+
+Once the data is secure and perfectly formatted, our server sends the final, correct request to the HostPinnacle SMS API. HostPinnacle is the actual service that connects to mobile networks and delivers the text message to the recipient's phone.
+Step 4: Displaying the Confirmation
+
+HostPinnacle's server sends an immediate response back to our server, confirming whether the message was accepted for delivery. Our server then relays this message back to your screen. You will see either:
+
+    A Success message with a transaction ID.
+
+    A clear Error message explaining what went wrong (e.g., "Invalid credentials" or "Empty message").
+
+Visual Flowchart
+
+This simple diagram shows the flow of information:
+
+Request:
+[Your Website Form]  ➡️  [Our Secure Server]  ➡️  [HostPinnacle API]  ➡️  [Recipient's Phone]
+
+Response:
+[Your Website UI]  ⬅️  [Our Secure Server]  ⬅️  [HostPinnacle API]
+Key Benefits of This Approach
+
+    Simplicity: You only need to interact with our easy-to-use form.
+
+    Security: Your sensitive API credentials are never exposed on the front-end.
+
+    Reliability: By handling data formatting and automatically correcting phone numbers, we prevent the most common errors and increase the likelihood of successful message delivery.
